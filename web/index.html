@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaltArbiter — Human-in-the-Loop Industrial E-Stop &amp; CUSUM Arbiter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="clip-shell">
+    <div class="hazard-stripe">
+      <span>MACHINE AGE · HUMAN-IN-THE-LOOP SAFETY INTERLOCK</span>
+      <span>SYNTHETIC CNC TELEMETRY · ZERO SILENT AUTO-SHUTDOWN</span>
+    </div>
+
+    <header class="board-header">
+      <div>
+        <div class="chip-bar">
+          <span class="badge badge-yellow">C++17 STREAMING CUSUM + EWMA</span>
+          <span class="badge badge-dark">SQLITE WAL OPERATOR SIGN-OFF</span>
+          <span class="badge">NON-SIL PROTOTYPE</span>
+        </div>
+        <h1>HALTARBITER // WORK ORDER #045</h1>
+        <p class="subtitle">
+          Streaming bearing-vibration and thermal anomaly detector that surfaces exact CUSUM onset ticks and enforces mandatory operator interlock sign-off before controlled spindle halt.
+        </p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kcell">
+          <span class="klbl">Interlock State</span>
+          <strong class="kval" id="k-state">—</strong>
+        </div>
+        <div class="kcell">
+          <span class="klbl">Peak CUSUM</span>
+          <strong class="kval" id="k-cusum">—</strong>
+        </div>
+        <div class="kcell">
+          <span class="klbl">Auto-Actuated</span>
+          <strong class="kval ok">FALSE (HUMAN)</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="scenario-bar" id="scenario-bar">
+      <div class="s-group">
+        <span class="s-label">Replay Telemetry Scenario (Fault Injection):</span>
+        <div class="s-btns">
+          <button class="sbtn active" id="sc-drift" data-sc="bearing_drift">Bearing Wear Drift</button>
+          <button class="sbtn" id="sc-thermal" data-sc="thermal_spike">Thermal Runaway Spike</button>
+          <button class="sbtn" id="sc-dropout" data-sc="sensor_dropout">Sensor Dropout Fault</button>
+          <button class="sbtn" id="sc-nominal" data-sc="nominal">Nominal Baseline</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="board-grid">
+      <section class="panel" id="scope-panel">
+        <div class="phead">
+          <div>
+            <h2>Dual-Channel CUSUM &amp; Vibration Oscilloscope</h2>
+            <p class="hint">Amber line = CUSUM drift score · Dashed red = h=4.5 operator halt advisory threshold · Teal = spindle vibration (mm/s)</p>
+          </div>
+          <span class="mono-tag" id="onset-tag">ONSET: —</span>
+        </div>
+        <div class="scope-box">
+          <svg id="cusum-svg" viewBox="0 0 650 300" role="img" aria-label="CUSUM telemetry chart"></svg>
+        </div>
+      </section>
+
+      <section class="panel" id="interlock-panel">
+        <div class="phead">
+          <div>
+            <h2>Operator Two-Step Interlock Sign-Off</h2>
+            <p class="hint">AI advises; human operator owns the controlled halt or monitored override decision.</p>
+          </div>
+        </div>
+        <div class="interlock-box" id="interlock-status-box"></div>
+        <div class="action-row">
+          <button class="btn-estop" id="btn-confirm-halt">CONFIRM CONTROLLED HALT</button>
+          <button class="btn-override" id="btn-override">OVERRIDE &amp; MONITOR</button>
+        </div>
+        <div class="log-wrap">
+          <h3>Signed Operator Audit Trail (SQLite WAL)</h3>
+          <div id="decision-log" class="decision-log"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="board-footer">
+      <span>Engine: C++17 Streaming CUSUM/EWMA + Python FastAPI + SQLite WAL + TypeScript</span>
+      <span>Safety Notice: Synthetic telemetry prototype for MACHINE AGE — not certified SIL/ISO-13849 PLC hardware.</span>
+    </footer>
+  </div>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
